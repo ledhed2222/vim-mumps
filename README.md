@@ -40,7 +40,7 @@ bitcount(input,bits) ; count the set bits in input
   [`.m` files](#m-files)).
 - **Syntax highlighting**, each in its own color:
   - commands, abbreviated or not: `set`/`s`, `quit`/`q`, `zhalt`
-  - intrinsic functions: `$PIECE`/`$P`, `$ORDER`/`$O`, `$Z…`
+  - intrinsic functions: `$piece`/`$p`, `$order`/`$o`, `$z…`
   - calls to your own code: `$$format`, `$$parse^ROUTINE`
   - labels, globals (`^LOG`), special variables (`$HOROLOG`), strings,
     numbers, operators and `;` comments
@@ -101,6 +101,10 @@ Objective-C files keep their own filetype.
 
 To treat every `.m` file as MUMPS:
 
+```lua
+vim.g.filetype_m = "mumps"
+```
+
 ```vim
 let g:filetype_m = 'mumps'
 ```
@@ -117,7 +121,7 @@ any of them in your config:
 | ----------------- | ---------------------------------------- | ------------ |
 | `mumpsCommand`    | `set`, `s`, `quit`, `write`              | `Statement`  |
 | `mumpsZCommand`   | `zhalt`, other `z…` commands             | `Statement`  |
-| `mumpsIntrinsic`  | `$PIECE(`, `$P(`, `$Z…(`                 | `Special`    |
+| `mumpsIntrinsic`  | `$piece(`, `$p(`, `$z…(`                 | `Special`    |
 | `mumpsExtrinsic`  | `$$format`, `$$parse^ROUTINE`            | `Type`       |
 | `mumpsLabel`      | labels in column 1                       | `Function`   |
 | `mumpsGlobal`     | `^LOG`, `^%ZOSF`                         | `PreProc`    |
@@ -126,6 +130,10 @@ any of them in your config:
 | `mumpsNumber`     | `42`, `1.5`                              | `Number`     |
 | `mumpsOperator`   | `+`, `_`, `'`, `#`, `?`                  | `Operator`   |
 | `mumpsComment`    | `; comment`                              | `Comment`    |
+
+```lua
+vim.api.nvim_set_hl(0, "mumpsExtrinsic", { link = "Function" })
+```
 
 ```vim
 highlight link mumpsExtrinsic Function
