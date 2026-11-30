@@ -19,6 +19,11 @@ for [s:pat, s:group] in [
       \ ['\<write\>', 'mumpsCommand'],
       \ ['\$HOROLOG', 'mumpsSpecialVar'],
       \ ['1\.5', 'mumpsNumber'],
+      \ ['\$piece', 'mumpsIntrinsic'],
+      \ ['\$P(', 'mumpsIntrinsic'],
+      \ ['\$data', 'mumpsIntrinsic'],
+      \ ['\$\$parse', 'mumpsExtrinsic'],
+      \ ['\$zdate', 'mumpsIntrinsic'],
       \ ['\<quit\>', 'mumpsCommand'],
       \ ]
   call cursor(1, 1)
