@@ -17,7 +17,7 @@ syntax match  mumpsOperator   "[+\-*/\\#'_?<>=\[\]!&]"
 " variable ($D is $DATA( or $DEVICE, $T is $TEXT( or $TEST). Defined after
 " mumpsSpecialVar so these win where both match.
 syntax match  mumpsIntrinsic  "\$\%(a\|ascii\|c\|char\|d\|data\|e\|extract\|f\|find\|fn\|fnumber\|g\|get\|j\|justify\|l\|length\|na\|name\|n\|next\|o\|order\|p\|piece\|ql\|qlength\|qs\|qsubscript\|q\|query\|r\|random\|re\|reverse\|s\|select\|st\|stack\|t\|text\|tr\|translate\|v\|view\|z\a*\)\ze("
-" $$label^routine calls user code, so it reads like a label.
+" $$label or $$label^routine: a call into user code.
 syntax match  mumpsExtrinsic  "\$\$%\?\w\+\%(\^%\?\w\+\)\?"
 
 syntax keyword mumpsCommand
@@ -35,6 +35,6 @@ highlight default link mumpsZCommand   Statement
 highlight default link mumpsOperator   Operator
 highlight default link mumpsCommand    Statement
 highlight default link mumpsIntrinsic  Special
-highlight default link mumpsExtrinsic  Function
+highlight default link mumpsExtrinsic  Type
 
 let b:current_syntax = 'mumps'

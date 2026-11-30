@@ -1,8 +1,8 @@
 # vim-mumps
 
 MUMPS (M) support for Vim and Neovim: filetype detection for `*.m`, syntax
-highlighting (commands, intrinsic functions like `$PIECE`/`$P`, `$$extrinsic`
-calls, globals, special variables), and `;` comments for `gc` and friends.
+highlighting (commands, intrinsic functions like `$PIECE`/`$P`, calls to your
+own functions like `$$myfunc`, globals, special variables), and `;` comments for `gc` and friends.
 
 ## `.m` files
 
