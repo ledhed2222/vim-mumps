@@ -19,11 +19,30 @@ for [s:pat, s:group] in [
       \ ['\<write\>', 'mumpsCommand'],
       \ ['\$HOROLOG', 'mumpsSpecialVar'],
       \ ['1\.5', 'mumpsNumber'],
+      \ ['\$piece', 'mumpsIntrinsic'],
+      \ ['\$P(', 'mumpsIntrinsic'],
+      \ ['\$data', 'mumpsIntrinsic'],
+      \ ['\$\$parse', 'mumpsExtrinsic'],
+      \ ['\$zdate', 'mumpsIntrinsic'],
       \ ['\<quit\>', 'mumpsCommand'],
+      \ ['\<SeT\>', 'mumpsCommand'],
+      \ ['\$PiEcE', 'mumpsIntrinsic'],
+      \ ['\<WRITE\>', 'mumpsCommand'],
+      \ ['\$HoRoLoG', 'mumpsSpecialVar'],
+      \ ['\$\$myfunc', 'mumpsExtrinsic'],
+      \ ['\$\$other\^ROU', 'mumpsExtrinsic'],
       \ ]
   call cursor(1, 1)
   let s:pos = searchpos(s:pat, 'cW')
   call s:Eq('syntax at ' . s:pat, synIDattr(synID(s:pos[0], s:pos[1], 1), 'name'), s:group)
+endfor
+
+" User calls, labels and built-ins must each get their own color.
+for [s:a, s:b] in [['mumpsExtrinsic', 'mumpsLabel'], ['mumpsExtrinsic', 'mumpsIntrinsic'], ['mumpsIntrinsic', 'mumpsCommand']]
+  let s:ta = synIDattr(synIDtrans(hlID(s:a)), 'name')
+  if s:ta ==# synIDattr(synIDtrans(hlID(s:b)), 'name')
+    call add(s:errs, s:a . ' and ' . s:b . ' both resolve to ' . s:ta)
+  endif
 endfor
 
 if empty(s:errs)

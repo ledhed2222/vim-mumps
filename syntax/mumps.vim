@@ -13,6 +13,13 @@ syntax match  mumpsSpecialVar "\$\a\+\>"
 syntax match  mumpsZCommand   "\<z\a*\>"
 syntax match  mumpsOperator   "[+\-*/\\#'_?<>=\[\]!&]"
 
+" Intrinsic functions take parentheses; without them the same name is a special
+" variable ($D is $DATA( or $DEVICE, $T is $TEXT( or $TEST). Defined after
+" mumpsSpecialVar so these win where both match.
+syntax match  mumpsIntrinsic  "\$\%(a\|ascii\|c\|char\|d\|data\|e\|extract\|f\|find\|fn\|fnumber\|g\|get\|j\|justify\|l\|length\|na\|name\|n\|next\|o\|order\|p\|piece\|ql\|qlength\|qs\|qsubscript\|q\|query\|r\|random\|re\|reverse\|s\|select\|st\|stack\|t\|text\|tr\|translate\|v\|view\|z\a*\)\ze("
+" $$label or $$label^routine: a call into user code.
+syntax match  mumpsExtrinsic  "\$\$%\?\w\+\%(\^%\?\w\+\)\?"
+
 syntax keyword mumpsCommand
   \ break b close c do d else e for f goto g halt h hang
   \ if i job j kill k lock l merge m new n open o quit q read r
@@ -27,5 +34,7 @@ highlight default link mumpsSpecialVar Identifier
 highlight default link mumpsZCommand   Statement
 highlight default link mumpsOperator   Operator
 highlight default link mumpsCommand    Statement
+highlight default link mumpsIntrinsic  Special
+highlight default link mumpsExtrinsic  Type
 
 let b:current_syntax = 'mumps'

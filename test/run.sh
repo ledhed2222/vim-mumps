@@ -9,3 +9,5 @@ case "$1" in
 esac
 "$@" --cmd "set rtp^=$PWD" --cmd 'filetype plugin on | syntax on' \
   -S test/check.vim test/sample.m </dev/null
+"$@" --cmd "set rtp^=$PWD" --cmd 'filetype plugin on | syntax on' \
+  -S test/detect.vim </dev/null
