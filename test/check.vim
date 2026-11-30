@@ -25,6 +25,10 @@ for [s:pat, s:group] in [
       \ ['\$\$parse', 'mumpsExtrinsic'],
       \ ['\$zdate', 'mumpsIntrinsic'],
       \ ['\<quit\>', 'mumpsCommand'],
+      \ ['\<SeT\>', 'mumpsCommand'],
+      \ ['\$PiEcE', 'mumpsIntrinsic'],
+      \ ['\<WRITE\>', 'mumpsCommand'],
+      \ ['\$HoRoLoG', 'mumpsSpecialVar'],
       \ ]
   call cursor(1, 1)
   let s:pos = searchpos(s:pat, 'cW')

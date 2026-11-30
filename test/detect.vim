@@ -12,6 +12,7 @@ endfunction
 
 call s:Expect('test/detect/routine.m', 'mumps')
 call s:Expect('test/detect/percent.m', 'mumps')
+call s:Expect('test/detect/upper.m', 'mumps')
 call s:Expect('test/detect/matlab.m', 'matlab')
 call s:Expect('test/detect/objc.m', 'objc')
 let g:filetype_m = 'mumps'
