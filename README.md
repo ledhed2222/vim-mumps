@@ -131,6 +131,35 @@ any of them in your config:
 highlight link mumpsExtrinsic Function
 ```
 
+## MUMPS implementations
+
+Highlighting follows the [1995 ANSI/ISO standard](https://en.wikipedia.org/wiki/MUMPS_syntax),
+so it works for any implementation's `.m` routines:
+
+- [YottaDB](https://yottadb.com): open source, the actively developed fork of
+  GT.M ([source](https://gitlab.com/YottaDB/DB/YDB),
+  [Programmer's Guide](https://docs.yottadb.com/ProgrammersGuide/)).
+- [GT.M](https://en.wikipedia.org/wiki/GT.M): FIS's open-source implementation
+  ([SourceForge](https://sourceforge.net/projects/fis-gtm/)), and what
+  [VistA](https://en.wikipedia.org/wiki/VistA) runs on outside InterSystems.
+- [Reference Standard M](https://gitlab.com/Reference-Standard-M/rsm): an
+  open-source implementation of the 1995 standard for Linux, macOS, the BSDs
+  and more.
+- [InterSystems Caché and IRIS](https://en.wikipedia.org/wiki/InterSystems_Cach%C3%A9)
+  ([docs](https://docs.intersystems.com/)): commercial. Their routines are
+  written in ObjectScript, a superset of M, and usually live in the database
+  rather than in `.m` files, so this plugin covers only the M part.
+
+## Learn MUMPS
+
+- [MUMPS on Wikipedia](https://en.wikipedia.org/wiki/MUMPS): history and an
+  overview of the language.
+- [MUMPS syntax](https://en.wikipedia.org/wiki/MUMPS_syntax): commands,
+  intrinsic functions and special variables, with their abbreviations.
+- [MUMPS on Wikibooks](https://en.wikibooks.org/wiki/MUMPS): a tutorial.
+- [YottaDB Programmer's Guide](https://docs.yottadb.com/ProgrammersGuide/): a
+  full language reference.
+
 ## Development
 
 The tests run headless in both editors:
