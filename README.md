@@ -9,14 +9,6 @@ detection, syntax highlighting and comments, for the language behind
 [VistA](https://en.wikipedia.org/wiki/VistA), [YottaDB](https://yottadb.com)
 and [GT.M](https://sourceforge.net/projects/fis-gtm/).
 
-```mumps
-bitcount(input,bits) ; count the set bits in input
- new counter set counter=0
- for  quit:'input  set:input#2 counter=counter+1 set input=input\2
- write $$format(counter),!,$piece(^LOG(1),"^",2),$HOROLOG
- quit counter
-```
-
 ## Why use this
 
 - **Vim and Neovim ship nothing for MUMPS.** Neither has a MUMPS syntax
@@ -25,8 +17,8 @@ bitcount(input,bits) ; count the set bits in input
 - **It doesn't steal your MATLAB files.** `.m` is shared with MATLAB, Octave
   and Objective-C. A file becomes MUMPS only when it actually looks like
   MUMPS; everything else keeps the filetype Vim would have given it.
-- **It knows the language's quirks.** `$D(` is the `$DATA` function while `$D`
-  is the `$DEVICE` variable. `%`-named routines aren't mistaken for MATLAB
+- **It knows the language's quirks.** `$d(` is the `$data` function while `$d`
+  is the `$device` variable. `%`-named routines aren't mistaken for MATLAB
   comments. Commands and functions match in any case, `SET` or `s` or `SeT`,
   just as the standard allows.
 - **One plugin for both editors.** Plain Vim script, no dependencies, no
@@ -39,10 +31,10 @@ bitcount(input,bits) ; count the set bits in input
 - **Filetype detection** for `.m` routines, by content (see
   [`.m` files](#m-files)).
 - **Syntax highlighting**, each in its own color:
-  - commands, abbreviated or not: `set`/`s`, `quit`/`q`, `zhalt`
-  - intrinsic functions: `$piece`/`$p`, `$order`/`$o`, `$z…`
+  - commands, abbreviated or not: `s`/`set`, `q`/`quit`, `zhalt`
+  - intrinsic functions: `$p`/`$piece`, `$o`/`$order`, `$z…`
   - calls to your own code: `$$format`, `$$parse^ROUTINE`
-  - labels, globals (`^LOG`), special variables (`$HOROLOG`), strings,
+  - labels, globals (`^LOG`), special variables (`$h`), strings,
     numbers, operators and `;` comments
 - **Comments**: sets `commentstring` to `; %s`, so Neovim's built-in `gc`,
   [vim-commentary](https://github.com/tpope/vim-commentary) and
@@ -119,13 +111,13 @@ any of them in your config:
 
 | Group             | Matches                                  | Default link |
 | ----------------- | ---------------------------------------- | ------------ |
-| `mumpsCommand`    | `set`, `s`, `quit`, `write`              | `Statement`  |
+| `mumpsCommand`    | `s`, `q`, `w`                            | `Statement`  |
 | `mumpsZCommand`   | `zhalt`, other `z…` commands             | `Statement`  |
-| `mumpsIntrinsic`  | `$piece(`, `$p(`, `$z…(`                 | `Special`    |
+| `mumpsIntrinsic`  | `$p(`, `$o(`, `$z…(`                     | `Special`    |
 | `mumpsExtrinsic`  | `$$format`, `$$parse^ROUTINE`            | `Type`       |
 | `mumpsLabel`      | labels in column 1                       | `Function`   |
 | `mumpsGlobal`     | `^LOG`, `^%ZOSF`                         | `PreProc`    |
-| `mumpsSpecialVar` | `$HOROLOG`, `$TEST`, `$ZCMDLINE`         | `Identifier` |
+| `mumpsSpecialVar` | `$h`, `$t`, `$j`                         | `Identifier` |
 | `mumpsString`     | `"text"`                                 | `String`     |
 | `mumpsNumber`     | `42`, `1.5`                              | `Number`     |
 | `mumpsOperator`   | `+`, `_`, `'`, `#`, `?`                  | `Operator`   |
